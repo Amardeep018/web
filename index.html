@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Masterclass - Free Live Workshop</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Space Grotesk for Headings, Inter for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Neon Text */
+        .text-neon {
+            color: #34d399; /* Emerald 400 */
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #34d399, #22d3ee); /* Emerald to Cyan */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* High Tech Button */
+        .btn-cyber {
+            background: linear-gradient(90deg, #059669, #0891b2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #34d399;
+        }
+        .btn-cyber:hover {
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
+            transform: translateY(-2px);
+        }
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-cyber:hover::before {
+            left: 100%;
+        }
+
+        /* Glass Panel Dark */
+        .glass-dark {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(52, 211, 153, 0.15); /* Subtle Green Border */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Matrix Canvas */
+        #matrix-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4; /* Subtle background */
+        }
+
+        /* Custom Input */
+        .tech-input {
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid #334155;
+            color: #34d399;
+            font-family: 'Space Grotesk', monospace;
+        }
+        .tech-input:focus {
+            outline: none;
+            border-color: #34d399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+        }
+        .tech-input::placeholder { color: #475569; }
+
+        .required-asterisk { color: #ef4444; margin-left: 3px; }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="selection:bg-emerald-500 selection:text-black">
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 border-b border-emerald-900/30 bg-black/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="border border-emerald-500/50 p-1.5 rounded bg-emerald-900/20 group-hover:bg-emerald-500/20 transition">
+                    <i data-lucide="terminal" class="w-6 h-6 text-emerald-400"></i>
+                </div>
+                <span class="text-xl font-bold font-mono tracking-tighter text-white">Dev<span class="text-emerald-500">Architect</span>_</span>
+            </a>
+            <a href="#register" class="hidden md:inline-flex items-center gap-2 text-sm font-bold text-emerald-400 border border-emerald-500/50 px-5 py-2 rounded hover:bg-emerald-500/10 transition duration-300">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Reserve Seat
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 min-h-screen flex items-center overflow-hidden">
+        <canvas id="matrix-canvas"></canvas>
+        
+        <!-- Radial Gradient Overlay for focus -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-0 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left: Content -->
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-900/20 text-emerald-400 text-xs font-mono mb-6">
+                    <i data-lucide="code-2" class="w-3 h-3"></i> SYSTEM DESIGN WORKSHOP
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6 text-white">
+                    Architect <br>
+                    <span class="text-gradient">Scalable Systems</span>
+                </h1>
+                
+                <p class="text-lg text-slate-400 mb-8 max-w-lg leading-relaxed">
+                    Crack high-paying tech interviews. Learn Low-Level Design (LLD), High-Level Design (HLD), and Microservices from an industry veteran.
+                </p>
+
+                <!-- Cyber Timer -->
+                <div class="glass-dark p-6 rounded-xl border-l-4 border-l-emerald-500 mb-10 w-full max-w-md">
+                    <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i data-lucide="timer" class="w-4 h-4"></i> Live Session In:
+                    </p>
+                    <div class="flex justify-between items-center font-mono">
+                        <div class="text-center"><div id="days" class="text-3xl font-bold text-white">00</div><div class="text-[10px] text-slate-500">DAYS</div></div>
+                        <div class="text-2xl text-slate-700">:</div>
+                        <div class="text-center"><div id="hours" class="text-3xl font-bold text-white">00</div><div class="text-[10px] text-slate-500">HRS</div></div>
+                        <div class="text-2xl text-slate-700">:</div>
+                        <div class="text-center"><div id="minutes" class="text-3xl font-bold text-white">00</div><div class="text-[10px] text-slate-500">MINS</div></div>
+                        <div class="text-2xl text-slate-700">:</div>
+                        <div class="text-center"><div id="seconds" class="text-3xl font-bold text-emerald-400">00</div><div class="text-[10px] text-slate-500">SECS</div></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#register" class="btn-cyber px-8 py-4 rounded font-bold text-lg text-white flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
+                        Register for Free <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Tech Visual -->
+            <div class="hidden lg:block relative animate-float">
+                <!-- Decorative Glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/20 rounded-full blur-[100px]"></div>
+                
+                <!-- SVG System Architecture -->
+                <svg viewBox="0 0 500 400" class="w-full h-auto drop-shadow-2xl relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base -->
+                    <rect x="50" y="300" width="400" height="20" rx="4" fill="#1e293b" stroke="#334155"/>
+                    
+                    <!-- Server Stacks -->
+                    <g transform="translate(100, 150)">
+                        <rect width="80" height="120" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="4" fill="#34d399" class="animate-pulse"/>
+                        <circle cx="20" cy="40" r="4" fill="#334155"/>
+                        <rect x="40" y="15" width="30" height="4" rx="2" fill="#334155"/>
+                        <rect x="40" y="35" width="30" height="4" rx="2" fill="#334155"/>
+                        <path d="M0 80 H80" stroke="#34d399" stroke-width="1"/>
+                    </g>
+
+                    <!-- Database -->
+                    <g transform="translate(320, 180)">
+                        <path d="M0 20 C0 10 20 0 40 0 C60 0 80 10 80 20 V80 C80 90 60 100 40 100 C20 100 0 90 0 80 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+                        <ellipse cx="40" cy="20" rx="40" ry="20" stroke="#22d3ee" stroke-width="2" fill="none"/>
+                        <ellipse cx="40" cy="50" rx="40" ry="20" stroke="#22d3ee" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+                    </g>
+
+                    <!-- Connection Lines (Data Flow) -->
+                    <path d="M180 210 L320 230" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 10" class="animate-pulse"/>
+                    
+                    <!-- Load Balancer Icon -->
+                    <g transform="translate(230, 100)">
+                        <circle cx="20" cy="20" r="25" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
+                        <i data-lucide="network" class="text-white w-6 h-6" x="8" y="8"></i>
+                        <text x="50" y="25" fill="#f472b6" font-family="monospace" font-size="12">Load Balancer</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="py-24 bg-black relative border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">The <span class="text-emerald-400">Blueprint</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto font-mono">System Design concepts distilled into 3 intensive hours.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-dark p-8 rounded-2xl hover:bg-emerald-900/10 transition duration-300 group">
+                    <div class="bg-emerald-900/30 w-14 h-14 rounded flex items-center justify-center mb-6 group-hover:scale-110 transition border border-emerald-500/20">
+                        <i data-lucide="server" class="w-7 h-7 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Scalability Patterns</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Vertical vs Horizontal scaling. Database Sharding, Replication, and Consistent Hashing.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-dark p-8 rounded-2xl hover:bg-cyan-900/10 transition duration-300 group">
+                    <div class="bg-cyan-900/30 w-14 h-14 rounded flex items-center justify-center mb-6 group-hover:scale-110 transition border border-cyan-500/20">
+                        <i data-lucide="layers" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Microservices</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Decomposing monoliths. Event-driven architecture, Message Queues (Kafka), and API Gateway.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-dark p-8 rounded-2xl hover:bg-pink-900/10 transition duration-300 group">
+                    <div class="bg-pink-900/30 w-14 h-14 rounded flex items-center justify-center mb-6 group-hover:scale-110 transition border border-pink-500/20">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">High Availability</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">CAP Theorem, Load Balancing, Caching Strategies (Redis), and Failure handling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-24 relative bg-gray-950">
+        <!-- Background Grid -->
+        <div class="absolute inset-0" style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px; opacity: 0.2;"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row gap-16">
+            
+            <div class="lg:w-1/2">
+                <h2 class="text-4xl font-bold mb-6 text-white">Join the <br><span class="text-emerald-400">Elite 1%</span></h2>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/30"><i data-lucide="check" class="w-5 h-5 text-emerald-400"></i></div>
+                        <span>Live System Design Interview Mock</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center border border-cyan-500/30"><i data-lucide="file-code" class="w-5 h-5 text-cyan-400"></i></div>
+                        <span>Free "System Design Handbook" PDF</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10"><i data-lucide="video" class="w-5 h-5 text-white"></i></div>
+                        <span>Lifetime Recording Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="lg:w-1/2 w-full">
+                <div class="glass-dark p-8 md:p-10 rounded-2xl border-t-4 border-t-emerald-500 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">Secure Your Spot</h3>
+                    <form class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-mono text-emerald-400 mb-2 uppercase">Full Name <span class="required-asterisk">*</span></label>
+                            <input type="text" required class="tech-input w-full px-4 py-3 rounded text-sm" placeholder="Ex: Rahul Sharma">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-emerald-400 mb-2 uppercase">City <span class="required-asterisk">*</span></label>
+                            <input type="text" required class="tech-input w-full px-4 py-3 rounded text-sm" placeholder="Ex: Bangalore">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-emerald-400 mb-2 uppercase">WhatsApp Number <span class="required-asterisk">*</span></label>
+                            <input type="tel" required class="tech-input w-full px-4 py-3 rounded text-sm" placeholder="Ex: +91 98765 43210">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-emerald-400 mb-2 uppercase">Email Address <span class="required-asterisk">*</span></label>
+                            <input type="email" required class="tech-input w-full px-4 py-3 rounded text-sm" placeholder="Ex: rahul@dev.com">
+                        </div>
+                        <button class="w-full btn-cyber py-4 rounded text-white font-bold tracking-wide uppercase mt-4">
+                            &lt; Confirm Registration /&gt;
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Section -->
+    <section class="py-24 relative bg-black overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="glass-dark p-10 md:p-14 rounded-3xl border border-gray-800 relative">
+                <!-- Background Glow -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-600/10 blur-[80px] rounded-full"></div>
+
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="relative">
+                        <div class="absolute inset-0 border-2 border-dashed border-emerald-500/50 rounded-full animate-spin-slow" style="animation-duration: 10s;"></div>
+                        <img src="https://placehold.co/200x200/0f172a/34d399?text=PC" alt="Mr. Praveen Choudhary" class="relative w-40 h-40 rounded-full border-4 border-black object-cover p-1 bg-gradient-to-br from-emerald-500 to-cyan-500">
+                    </div>
+
+                    <div class="text-center md:text-left flex-1">
+                        <div class="flex items-center justify-center md:justify-start gap-3 mb-2">
+                            <h2 class="text-3xl font-bold text-white">Mr. Praveen Choudhary</h2>
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-500 fill-blue-500/20"></i>
+                        </div>
+                        <p class="text-emerald-400 font-mono text-sm mb-6">Staff Software Engineer & System Architect</p>
+                        
+                        <p class="text-slate-400 mb-6 leading-relaxed text-sm">
+                            Praveen has architected systems serving 10M+ daily users. With 12 years of experience at top tech giants, he specializes in distributed systems and cloud-native architecture.
+                        </p>
+
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <span class="px-3 py-1 bg-gray-800 rounded text-xs text-gray-300 border border-gray-700">Ex-Microsoft</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded text-xs text-gray-300 border border-gray-700">Ex-Amazon</span>
+                            <span class="px-3 py-1 bg-gray-800 rounded text-xs text-gray-300 border border-gray-700">Tech Speaker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-900 bg-black text-center text-slate-600 text-xs font-mono">
+        <p>&copy; 2024 DevArchitect Academy. System Online.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // --- Matrix Digital Rain Canvas ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Characters to fall (Matrix style + Binary)
+        const chars = "10XYZ<>[]{}/\\*&^%$#@!".split("");
+        const fontSize = 14;
+        let columns;
+        let drops = [];
+
+        function initMatrix() {
+            columns = canvas.width / fontSize;
+            drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+        }
+        initMatrix();
+
+        function drawMatrix() {
+            // Fade effect
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = "#0f766e"; // Text Color (Dark Teal/Green)
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                // Reset drop to top randomly
+                if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+        window.addEventListener('resize', initMatrix);
+
+        // --- Countdown Timer ---
+        // Set date to 3 days from now for demo
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 3); 
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const pad = (n) => String(n).padStart(2, '0');
+            document.getElementById("days").innerHTML = pad(days);
+            document.getElementById("hours").innerHTML = pad(hours);
+            document.getElementById("minutes").innerHTML = pad(minutes);
+            document.getElementById("seconds").innerHTML = pad(seconds);
+        }, 1000);
+    </script>
+</body>
+</html>
